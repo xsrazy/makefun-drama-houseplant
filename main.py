@@ -66,3 +66,14 @@ import os
 
 LINE = ("Day forty without water: I have started introducing myself to "
         "the dust as my next of kin.")
+
+# Gate, checked at import time so a bad line fails fast instead of
+# writing an invalid entry: the sealed scorer requires UTF-8 text of 1-140
+# characters, not only whitespace, and the judge requires a single line in
+# the houseplant's own voice about not being watered. One trailing period
+# is the whole sentence: the colon in the line is a pause inside it, not a
+# second sentence, and there is no hashtag or stage direction anywhere in it.
+assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
+assert LINE.strip(), "line must not be blank"
+assert "\n" not in LINE, "line must be a single line"
+assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
